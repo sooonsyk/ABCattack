@@ -1,36 +1,267 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Flickr30K image caption examples across model settings">
-<title>ABCattack | Flickr30K Examples</title>
-<style>
-:root{color-scheme:light;--ink:#192434;--muted:#607084;--line:#dce4ec;--accent:#176b68;--paper:#f4f7f9}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:#102e36;color:#fff;padding:42px max(22px,calc((100vw - 1120px)/2)) 34px}header p{color:#c3dbdc;max-width:720px;margin:8px 0 0}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:0}main{max-width:1120px;margin:28px auto;padding:0 18px 64px}.note{background:#e6f1f0;border-left:4px solid var(--accent);padding:12px 16px;border-radius:8px;margin-bottom:22px;color:#274247}
-.case{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0 26px;box-shadow:0 5px 18px #142b3810}.case-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.case-heading span{font-size:1.1rem;font-weight:750}.case-heading code{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}.photo {
-  display: block;
-  width: min(100%, 520px);
-  max-height: 300px;
-  margin: 0 auto;
-  object-fit: contain;
-  background: #edf1f4;
-  border-radius: 11px;
-}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Flickr30K caption examples from ABCattack and baseline methods">
+  <title>Flickr30K Caption Examples | ABCattack</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2733;
+      --muted: #657383;
+      --line: #dce3e9;
+      --accent: #176b68;
+      --paper: #f4f7f9;
+      --changed: #c62828;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      padding: 28px 20px 24px;
+      background: #102e36;
+      color: white;
+    }
+    header > div, main { width: min(900px, 100%); margin: 0 auto; }
+    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+    header p { margin: 7px 0 0; color: #c3dbdc; }
+    main { padding: 18px 16px 48px; }
+    .note {
+      margin: 0 0 14px;
+      padding: 10px 13px;
+      border-left: 4px solid var(--accent);
+      border-radius: 7px;
+      background: #e6f1f0;
+      color: #274247;
+    }
+    .case {
+      margin: 14px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+      box-shadow: 0 3px 12px #142b380d;
+    }
+    .case-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .case-heading strong { font-size: 1rem; }
+    .case-heading code { color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+    .photo {
+      display: block;
+      width: min(100%, 400px);
+      max-height: 240px;
+      margin: 0 auto 8px;
+      object-fit: contain;
+      border-radius: 9px;
+      background: #edf1f4;
+    }
+    .caption-row {
+      padding: 6px 2px;
+      border-top: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    .caption-row strong { color: var(--accent); margin-right: 4px; }
+    .changed { color: var(--changed); font-weight: 700; }
+    footer { padding: 18px 0 0; color: var(--muted); font-size: .82rem; text-align: center; }
+    @media (max-width: 600px) {
+      header { padding: 22px 16px; }
+      main { padding: 12px 10px 36px; }
+      .case { padding: 11px; }
+      .case-heading { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header><div>
+    <h1>Flickr30K Caption Examples</h1>
+    <p>ABCattack and baseline captions compared with the original text</p>
+  </div></header>
+  <main>
+    <p class="note"><strong>Red text</strong> marks words in a baseline caption that differ from the original. Captions are shown on one line per method.</p>
+    <div id="gallery"></div>
+    <footer>Flickr30K visual examples · Red text indicates differences from the original caption</footer>
+  </main>
+  <script>
+    const examples = [
+      {
+        number: "01", image: "flickr30k-images/45543081.jpg", src: "images/example-01.jpg",
+        captions: [
+          ["ABCattack (Ours)", "a white horse pulling a cart with two men riding on it, and an old building in the background"],
+          ["Original", "Two men on a produce cart driven by a horse."],
+          ["BERT-Attack", "two men on a produce farm driven by a horse"],
+          ["SGA", "two men on a produce harvest driven by a horse"],
+          ["VLP", "two men on a produce cart drivenchule a horse"],
+          ["TTA", "four men on a produce cart driven by a horse"]
+        ]
+      },
+      {
+        number: "02", image: "flickr30k-images/2072331027.jpg", src: "images/example-02.jpg",
+        captions: [
+          ["ABCattack (Ours)", "a man is sitting on a small chair in front of a large buddha"],
+          ["Original", "A Chinese + man and younger boy in some type of worship place worshiping."],
+          ["BERT-Attack", "a be + man and younger boy in some type of worship place worshiping"],
+          ["SGA", "a chinese + man and younger boy in some type of worship place place worship"],
+          ["VLP", "a chinese + man and younger boy in some type of worship place worshiping"],
+          ["TTA", "a taiwanese + man and younger boy in some type of worship place worshiping"]
+        ]
+      },
+      {
+        number: "03", image: "flickr30k-images/118865844.jpg", src: "images/example-03.jpg",
+        captions: [
+          ["ABCattack (Ours)", "a woman is standing in front of a table with cloths on it, and the woman is wiping something down"],
+          ["Original", "A woman in a pink sweater cleaning a dining table."],
+          ["BERT-Attack", "a woman in a pink sweater blanket a dining table"],
+          ["SGA", "a woman in a pink sweater someone a dining table"],
+          ["VLP", "a woman in a pink sweater [unused431] a dining table"],
+          ["TTA", "a woman in a pink sweater washing a dining table"]
+        ]
+      },
+      {
+        number: "04", image: "flickr30k-images/4814335297.jpg", src: "images/example-04.jpg",
+        captions: [
+          ["ABCattack (Ours)", "a group of young people standing together in a crowd at night time talking and laughing"],
+          ["Original", "An Asian man in a black shirt making a fighting pose"],
+          ["BERT-Attack", "an asian man in a black shirt making a fighting street"],
+          ["SGA", "an asian man in a black shirt making a fighting submission"],
+          ["VLP", "asian man in a black shirt making a fighting pose"],
+          ["TTA", "an asian man in a black shirt making a fighting poses"]
+        ]
+      },
+      {
+        number: "05", image: "flickr30k-images/2854959952.jpg", src: "images/example-05.jpg",
+        captions: [
+          ["ABCattack (Ours)", "two dogs play with a frisbee in the grassy park"],
+          ["Original", "Two small dogs pursuing a ball across a grassy field."],
+          ["BERT-Attack", "two small little pursuing a ball across a grassy field"],
+          ["SGA", "two small children pursuing a ball across a grassy field"],
+          ["VLP", "min two small dogs pursuing a ball across a grassy field"],
+          ["TTA", "two small dogs pursuit a ball across a grassy field"]
+        ]
+      },
+      {
+        number: "06", image: "flickr30k-images/2750185692.jpg", src: "images/example-06.jpg",
+        captions: [
+          ["ABCattack (Ours)", "a cicada on the boy's nose with a smile on his face"],
+          ["Original", "Boy that is outside with a green bug sitting on his nose."],
+          ["BERT-Attack", "boy that is will with a green bug sitting on his nose"],
+          ["SGA", "boy that is will with a green bug sitting on his nose"],
+          ["VLP", "boy that is outside kemp a green bug uncovered products his nose"],
+          ["TTA", "boy that is headquarters with a green bug sitting on his nose"]
+        ]
+      },
+      {
+        number: "07", image: "flickr30k-images/2678668581.jpg", src: "images/example-07.jpg",
+        captions: [
+          ["ABCattack (Ours)", "a large white tent with blue and green table cloths"],
+          ["Original", "People sitting at tables at some sort of festival."],
+          ["BERT-Attack", "people sitting at tables at some sort of like"],
+          ["SGA", "well sitting at tables at some sort of festival"],
+          ["VLP", "people sitting at tablesever chewed petty electrode festival"],
+          ["TTA", "people sitting at tables at some sort of cannes"]
+        ]
+      },
+      {
+        number: "08", image: "flickr30k-images/4808471657.jpg", src: "images/example-09.jpg",
+        captions: [
+          ["ABCattack (Ours)", "a wooden walkway in the woods with a large rock wall on one side and a small bridge on the other"],
+          ["Original", "These people are climbing the steps to go the mountain"],
+          ["BERT-Attack", "these people are be the steps to go the mountain"],
+          ["SGA", "these so are climbing the steps to go the mountain"],
+          ["VLP", "these people are climbing the steps to go the mountain"],
+          ["TTA", "these people are hiking the steps to go the mountain"]
+        ]
+      },
+      {
+        number: "09", image: "flickr30k-images/202174004.jpg", src: "images/example-10.jpg",
+        captions: [
+          ["ABCattack (Ours)", "four people with backpacks walking on a snow covered slope"],
+          ["Original", "A group of people are climbing in cold weather."],
+          ["BERT-Attack", "a group of people are sit in cold weather"],
+          ["SGA", "a group of people are climbing in cold water"],
+          ["VLP", "a group of people are climbing banged cold weather"],
+          ["TTA", "a group of people are climbers in cold weather"]
+        ]
+      }
+    ];
 
-.outputs {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-top: 14px;
-}.method-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdfd}.method-card h3{font-size:.91rem;color:var(--accent);margin:0 0 5px}.method-card p{margin:0;line-height:1.5;overflow-wrap:anywhere}.footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:32px}
-@media(max-width:650px){header{padding:30px 20px}.outputs{grid-template-columns:1fr}.case{padding:12px}.case-heading{align-items:flex-start;flex-direction:column;gap:3px}}
-</style></head><body><header><h1>ABCattack | Flickr30K Examples</h1><p>Image caption comparison: ABCattack and four baseline methods</p></header><main>
-<div class="note"><strong>How to read this page:</strong> Each section shows one Flickr30K image and the captions generated by ABCattack and the four baseline methods. These examples are for qualitative comparison.</div>
-<section class="case" id="case-1"><div class="case-heading"><span>Example 01</span><code>flickr30k-images/45543081.jpg</code></div><img class="photo" src="images/example-01.jpg" alt="Flickr30K example 1" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>a white horse pulling a cart with two men riding on it, and an old building in the background</p></article><article class="method-card"><h3>Original</h3><p>Two men on a produce cart driven by a horse.</p></article><article class="method-card"><h3>BERT-Attack</h3><p>two men on a produce farm driven by a horse</p></article><article class="method-card"><h3>SGA</h3><p>two men on a produce harvest driven by a horse</p></article><article class="method-card"><h3>VLP</h3><p>two men on a produce cart drivenchule a horse</p></article><article class="method-card"><h3>TTA</h3><p>four men on a produce cart driven by a horse</p></article></div></section>
-<section class="case" id="case-2"><div class="case-heading"><span>Example 02</span><code>flickr30k-images/2072331027.jpg</code></div><img class="photo" src="images/example-02.jpg" alt="Flickr30K example 2" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>a man is sitting on a small chair in front of a large buddha</p></article><article class="method-card"><h3>Original</h3><p>A Chinese + man and younger boy in some type of worship place worshiping.</p></article><article class="method-card"><h3>BERT-Attack</h3><p>a be + man and younger boy in some type of worship place worshiping</p></article><article class="method-card"><h3>SGA</h3><p>a chinese + man and younger boy in some type of worship place place worship</p></article><article class="method-card"><h3>VLP</h3><p>a chinese + man and younger boy in some type of worship place worshiping</p></article><article class="method-card"><h3>TTA</h3><p>a taiwanese + man and younger boy in some type of worship place worshiping</p></article></div></section>
-<section class="case" id="case-3"><div class="case-heading"><span>Example 03</span><code>flickr30k-images/118865844.jpg</code></div><img class="photo" src="images/example-03.jpg" alt="Flickr30K example 3" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>a woman is standing in front of a table with cloths on it, and the woman is wiping something down</p></article><article class="method-card"><h3>Original</h3><p>A woman in a pink sweater cleaning a dining table.</p></article><article class="method-card"><h3>BERT-Attack</h3><p>a woman in a pink sweater blanket a dining table</p></article><article class="method-card"><h3>SGA</h3><p>a woman in a pink sweater someone a dining table</p></article><article class="method-card"><h3>VLP</h3><p>a woman in a pink sweater [unused431] a dining table</p></article><article class="method-card"><h3>TTA</h3><p>a woman in a pink sweater washing a dining table</p></article></div></section>
-<section class="case" id="case-4"><div class="case-heading"><span>Example 04</span><code>flickr30k-images/4814335297.jpg</code></div><img class="photo" src="images/example-04.jpg" alt="Flickr30K example 4" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>a group of young people standing together in a crowd at night time talking and laughing</p></article><article class="method-card"><h3>Original</h3><p>An Asian man in a black shirt making a fighting pose</p></article><article class="method-card"><h3>BERT-Attack</h3><p>an asian man in a black shirt making a fighting street</p></article><article class="method-card"><h3>SGA</h3><p>an asian man in a black shirt making a fighting submission</p></article><article class="method-card"><h3>VLP</h3><p> asian man in a black shirt making a fighting pose</p></article><article class="method-card"><h3>TTA</h3><p>an asian man in a black shirt making a fighting poses</p></article></div></section>
-<section class="case" id="case-5"><div class="case-heading"><span>Example 05</span><code>flickr30k-images/2854959952.jpg</code></div><img class="photo" src="images/example-05.jpg" alt="Flickr30K example 5" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>two dogs play with a frisbee in the grassy park</p></article><article class="method-card"><h3>Original</h3><p>Two small dogs pursuing a ball across a grassy field.</p></article><article class="method-card"><h3>BERT-Attack</h3><p>two small little pursuing a ball across a grassy field</p></article><article class="method-card"><h3>SGA</h3><p>two small children pursuing a ball across a grassy field</p></article><article class="method-card"><h3>VLP</h3><p>min two small dogs pursuing a ball across a grassy field</p></article><article class="method-card"><h3>TTA</h3><p>two small dogs pursuit a ball across a grassy field</p></article></div></section>
-<section class="case" id="case-6"><div class="case-heading"><span>Example 06</span><code>flickr30k-images/2750185692.jpg</code></div><img class="photo" src="images/example-06.jpg" alt="Flickr30K example 6" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>a cicada on the boy's nose with a smile on his face</p></article><article class="method-card"><h3>Original</h3><p>Boy that is outside with a green bug sitting on his nose.</p></article><article class="method-card"><h3>BERT-Attack</h3><p>boy that is will with a green bug sitting on his nose</p></article><article class="method-card"><h3>SGA</h3><p>boy that is will with a green bug sitting on his nose</p></article><article class="method-card"><h3>VLP</h3><p>boy that is outside kemp a green bug uncovered products his nose</p></article><article class="method-card"><h3>TTA</h3><p>boy that is headquarters with a green bug sitting on his nose</p></article></div></section>
-<section class="case" id="case-7"><div class="case-heading"><span>Example 07</span><code>flickr30k-images/2678668581.jpg</code></div><img class="photo" src="images/example-07.jpg" alt="Flickr30K example 7" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>a large white tent with blue and green table cloths</p></article><article class="method-card"><h3>Original</h3><p>People sitting at tables at some sort of festival.</p></article><article class="method-card"><h3>BERT-Attack</h3><p>people sitting at tables at some sort of like</p></article><article class="method-card"><h3>SGA</h3><p>well sitting at tables at some sort of festival</p></article><article class="method-card"><h3>VLP</h3><p>people sitting at tablesever chewed petty electrode festival</p></article><article class="method-card"><h3>TTA</h3><p>people sitting at tables at some sort of cannes</p></article></div></section>
-<section class="case" id="case-8"><div class="case-heading"><span>Example 09</span><code>flickr30k-images/4808471657.jpg</code></div><img class="photo" src="images/example-09.jpg" alt="Flickr30K example 9" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>a wooden walkway in the woods with a large rock wall on one side and a small bridge on the other</p></article><article class="method-card"><h3>Original</h3><p>These people are climbing the steps to go the mountain</p></article><article class="method-card"><h3>BERT-Attack</h3><p>these people are be the steps to go the mountain</p></article><article class="method-card"><h3>SGA</h3><p>these so are climbing the steps to go the mountain</p></article><article class="method-card"><h3>VLP</h3><p>these people are climbing the steps to go the mountain</p></article><article class="method-card"><h3>TTA</h3><p>these people are hiking the steps to go the mountain</p></article></div></section>
-<section class="case" id="case-9"><div class="case-heading"><span>Example 10</span><code>flickr30k-images/202174004.jpg</code></div><img class="photo" src="images/example-10.jpg" alt="Flickr30K example 10" loading="lazy"><div class="outputs"><article class="method-card"><h3>ABCattack (Ours)</h3><p>four people with backpacks walking on a snow covered slope</p></article><article class="method-card"><h3>Original</h3><p>A group of people are climbing in cold weather.</p></article><article class="method-card"><h3>BERT-Attack</h3><p>a group of people are sit in cold weather</p></article><article class="method-card"><h3>SGA</h3><p>a group of people are climbing in cold water</p></article><article class="method-card"><h3>VLP</h3><p>a group of people are climbing banged cold weather</p></article><article class="method-card"><h3>TTA</h3><p>a group of people are climbers in cold weather</p></article></div></section><p class="footer">Flickr30K visual examples · Captions shown as provided by each output file</p></main></body></html>
+    function normalizeCaption(text) {
+      let result = text.trim().replace(/\s+/g, " ");
+      const firstLetter = result.search(/\p{L}/u);
+      if (firstLetter >= 0) result = result.slice(0, firstLetter) + result[firstLetter].toUpperCase() + result.slice(firstLetter + 1);
+      return result.replace(/[.!?…]+$/, "") + ".";
+    }
+
+    function tokens(text) {
+      return text.match(/\s+|[\p{L}\p{N}_]+|[^\s\p{L}\p{N}_]/gu) || [];
+    }
+
+    function appendDiff(parent, original, candidate) {
+      const a = tokens(original), b = tokens(candidate);
+      const dp = Array.from({length: a.length + 1}, () => Array(b.length + 1).fill(0));
+      for (let i = a.length - 1; i >= 0; i--) {
+        for (let j = b.length - 1; j >= 0; j--) {
+          dp[i][j] = a[i].toLowerCase() === b[j].toLowerCase()
+            ? dp[i + 1][j + 1] + 1
+            : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      let i = 0, j = 0;
+      while (j < b.length) {
+        if (i < a.length && a[i].toLowerCase() === b[j].toLowerCase()) {
+          parent.append(document.createTextNode(b[j])); i++; j++;
+        } else if (i < a.length && dp[i + 1][j] >= dp[i][j + 1]) {
+          i++;
+        } else {
+          const mark = document.createElement("span");
+          mark.className = "changed";
+          mark.textContent = b[j];
+          parent.append(mark); j++;
+        }
+      }
+    }
+
+    const gallery = document.getElementById("gallery");
+    for (const example of examples) {
+      const originalText = normalizeCaption(example.captions.find(([name]) => name === "Original")[1]);
+      const section = document.createElement("section");
+      section.className = "case";
+      section.id = `case-${Number(example.number)}`;
+      const heading = document.createElement("div");
+      heading.className = "case-heading";
+      heading.innerHTML = `<strong>Example ${example.number}</strong><code>${example.image}</code>`;
+      section.append(heading);
+      const image = document.createElement("img");
+      image.className = "photo";
+      image.src = example.src;
+      image.alt = `Flickr30K example ${example.number}`;
+      image.loading = "lazy";
+      section.append(image);
+      for (const [name, rawText] of example.captions) {
+        const caption = normalizeCaption(rawText);
+        const row = document.createElement("div");
+        row.className = "caption-row";
+        const label = document.createElement("strong");
+        label.textContent = `${name}:`;
+        row.append(label, document.createTextNode(" "));
+        if (name !== "Original" && !name.toLowerCase().includes("ours")) {
+          appendDiff(row, originalText, caption);
+        } else {
+          row.append(document.createTextNode(caption));
+        }
+        section.append(row);
+      }
+      gallery.append(section);
+    }
+  </script>
+</body>
+</html>
